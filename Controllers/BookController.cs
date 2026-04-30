@@ -147,7 +147,7 @@ namespace Library_Management_System_MVC.Controllers
             //bulamazsa hata dönecek
             if (bookUpdate == null) return NotFound();
             //Güncelleme işlemi için viewmodel oluşturuldu.
-            var varBookUpadateViewModel = new BookUpdateViewModel
+            var varBookUpdateViewModel = new BookUpdateViewModel
             {
                 
                 Id = bookUpdate.Id,
@@ -164,7 +164,7 @@ namespace Library_Management_System_MVC.Controllers
                  }).ToList()
             };
             //Güncelleme işlemi için view gönderildi.
-            return View(varBookUpadateViewModel);
+            return View(varBookUpdateViewModel);
         }
         //Güncelllemede açılır listede yazarlar gelmiyor.//Düzeltildi
         [HttpPost]
