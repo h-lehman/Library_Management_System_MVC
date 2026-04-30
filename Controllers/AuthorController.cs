@@ -1,4 +1,4 @@
-﻿using Library_Management_System_MVC.Models;
+using Library_Management_System_MVC.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library_Management_System_MVC.Controllers
@@ -67,7 +67,7 @@ namespace Library_Management_System_MVC.Controllers
                 // Yeni bir yazar nesnesi oluşturuyoruz.
                 var newAuthor = new Author
                 {
-                    Id = authors.Count + 1,  // ID, mevcut yazar sayısına göre belirleniyor
+                    Id = authors.Any() ? authors.Max(a => a.Id) + 1 : 1,  // ID, mevcut yazar sayısına göre belirleniyor
                     FirstName = model.FirstName,
                     LastName = model.LastName,
                     DateOfBirth = model.DateOfBirth
